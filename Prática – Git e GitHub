@@ -1,0 +1,185 @@
+# Prática – Git e GitHub
+**Aluno:** Lucas Henrique Neve Procópio  
+**Disciplina:** Engenharia de Software  
+
+---
+
+## 1. Introdução e Conceitos  
+
+### 1. Por que o Git é considerado um sistema de controle de versão distribuído?  
+
+**Resposta:**  
+Porque cada desenvolvedor tem uma cópia completa do repositório, incluindo todo o histórico de versões. Assim, é possível trabalhar de forma offline e depois sincronizar com o repositório remoto, sem depender de um servidor central.
+
+---
+
+### 2. Qual a diferença entre *working directory*, *staging area* e *repository*?  
+
+**Resposta:**  
+- **Working directory:** é onde os arquivos estão sendo editados no seu computador.  
+- **Staging area:** é uma área temporária onde ficam os arquivos prontos para serem confirmados (commitados).  
+- **Repository:** é o banco de dados interno do Git onde ficam armazenadas todas as versões e históricos dos arquivos.
+
+---
+
+### 3. Para que serve o comando `git clone`?  
+
+**Resposta:**  
+Serve para copiar um repositório remoto (como do GitHub) para o seu computador, criando uma cópia local completa com todo o histórico.
+
+---
+
+### 4. Onde estão implementados fisicamente *working directory*, *staging area* e *repository*?  
+
+**Resposta:**  
+- O **working directory** é a própria pasta do projeto.  
+- A **staging area** fica dentro do diretório oculto `.git/index`.  
+- O **repository** também está na pasta `.git`, onde o Git guarda todos os commits, branches e histórico.
+
+---
+
+### 5. Quais os estados de um arquivo no repositório do Git?  
+
+**Resposta:**  
+Os estados principais são:  
+- **Untracked (não rastreado)**  
+- **Modified (modificado)**  
+- **Staged (preparado para commit)**  
+- **Committed (confirmado no repositório)**
+
+---
+
+### 6. Explique as possíveis transições de estado de um arquivo no repositório do Git.  
+
+**Resposta:**  
+Um arquivo começa como **untracked**, depois de `git add` passa para **staged**.  
+Após o `git commit`, ele se torna **committed**.  
+Se for alterado novamente, volta ao estado **modified**, e o ciclo se repete.
+
+---
+
+##  2. Prática com Git Local  
+
+### Etapa 1 – Criar o repositório  
+**Comandos:**  
+```bash
+mkdir aula-git
+cd aula-git
+git init
+```
+
+**Pergunta:**  
+Qual foi a mensagem exibida após o comando `git init` e o que ela significa na prática?  
+
+**Resposta:**  
+A mensagem foi algo como:  
+`Initialized empty Git repository in /caminho/aula-git/.git/`  
+Isso significa que um novo repositório Git foi criado na pasta atual, pronto para rastrear arquivos e versões.
+
+---
+
+### Etapa 2 – Adicionar arquivo e fazer commit  
+**Comandos:**  
+```bash
+echo "Primeiro arquivo" > arquivo.txt
+git status
+git add arquivo.txt
+git commit -m "Primeiro commit"
+```
+
+1. **Qual o estado do arquivo antes e depois do `git add`?**  
+ Antes: *untracked* (não rastreado).  
+ Depois: *staged* (preparado para commit).  
+
+2. **O que significa o estado `untracked` e `tracked`?**  
+ *Untracked:* arquivo que o Git ainda não está rastreando.  
+ *Tracked:* arquivo que já faz parte do controle de versão (já foi adicionado e commitado).  
+
+3. **Qual o objetivo do `git commit`?**  
+ Registrar permanentemente as alterações no histórico do repositório.  
+
+4. **Qual o estado do arquivo após o `git commit`?**  
+ *Committed*, ou seja, salvo no repositório local.
+
+---
+
+### Etapa 3 – Histórico e alterações  
+**Comandos:**  
+```bash
+git log --oneline
+echo "Nova linha" >> arquivo.txt
+git diff
+```
+
+1. **O que o comando `git diff` mostra?**  
+ Mostra as diferenças entre o conteúdo modificado e o último commit.  
+
+2. **Qual commit está atualmente apontado por `HEAD`?**  
+ O `HEAD` aponta para o último commit feito na branch atual.
+
+---
+
+### Etapa 4 – Trabalhando com Branches  
+**Comandos:**  
+```bash
+git branch nova-feature
+git checkout nova-feature
+echo "Linha da nova branch" >> arquivo.txt
+git add arquivo.txt
+git commit -m "Alteração na nova branch"
+```
+
+1. **Como verificar em qual branch você está?**  
+ Com o comando `git branch` (a branch atual aparece com um *asterisco*).  
+
+2. **O que acontece se você rodar `git merge nova-feature` estando na branch principal?**  
+As alterações feitas na branch `nova-feature` serão incorporadas (fundidas) na branch principal (`main`).
+
+---
+
+## ☁️ 3. Conectando ao GitHub  
+
+**Comandos:**  
+```bash
+git remote add origin https://github.com/<usuario>/aula-git.git
+git branch -M main
+git push -u origin main
+```
+
+1. **O que significa o `-u` no comando `git push -u origin main`?**  
+Ele define a branch remota como padrão, permitindo que próximos `git push` e `git pull` sejam feitos sem precisar especificar o nome do repositório e da branch.  
+
+2. **Como verificar os remotes configurados no repositório?**  
+ Com o comando `git remote -v`, que lista os repositórios remotos conectados.
+
+---
+
+##  4. Encerramento e Discussão  
+
+**1. Qual etapa foi mais difícil?**  
+ A parte de configurar o repositório remoto, pois envolve comandos novos e integração com o GitHub.  
+
+**2. Como o Git ajuda na colaboração?**  
+ Ele permite que várias pessoas trabalhem no mesmo projeto simultaneamente, controlando versões e evitando conflitos de código.  
+
+**3. Que diferença faz ter um repositório remoto?**  
+ Facilita o compartilhamento, o backup e a colaboração entre desenvolvedores em diferentes locais.
+
+---
+
+##  Resumo dos principais comandos  
+
+| Ação | Comando |
+|------|----------|
+| Inicializar repositório | `git init` |
+| Ver status | `git status` |
+| Adicionar arquivo | `git add` |
+| Fazer commit | `git commit -m ""` |
+| Ver histórico | `git log --oneline` |
+| Comparar alterações | `git diff` |
+| Criar branch | `git branch nome` |
+| Mudar branch | `git checkout nome` |
+| Unir branch | `git merge nome` |
+| Conectar remoto | `git remote add origin URL` |
+| Enviar commits | `git push` |
+| Atualizar repositório | `git pull` |
