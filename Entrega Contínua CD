@@ -1,0 +1,33 @@
+RESPOSTAS DA ATIVIDADE — ENTREGA CONTÍNUA (CD)
+
+Perguntas rápidas
+1. O que é CD e qual sua relação com CI?
+
+CD (Continuous Delivery/Deployment) é a automação da entrega ou publicação do software após os testes passarem.
+Ele depende do CI, que testa e valida o código antes da entrega automática.
+
+2. Quais são os benefícios da entrega contínua?
+
+Reduz erros manuais
+
+Automatiza o processo de deploy
+
+Permite entregas mais rápidas e frequentes
+
+Garante que apenas código testado é publicado
+
+Aumenta a confiança no processo de desenvolvimento
+
+Perguntas finais
+1. Qual é a principal diferença prática entre CI e CD?
+
+CI executa testes automáticos a cada alteração no código.
+CD realiza o deploy automático após os testes do CI serem aprovados.
+
+2. O que aconteceria se o teste falhasse antes do deploy?
+
+O deploy não ocorreria.
+
+3. Como a entrega contínua aumenta a confiança do time no processo?
+
+Porque garante que tudo seja testado antes de publicar, reduz falhas humanas, automatiza o fluxo e permite entregas frequentes e seguras.
