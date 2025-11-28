@@ -1,0 +1,40 @@
+Atividade Prática – SonarCloud e SonarLint
+
+Nome do Aluno: Lucas Henrique Neves Procópio
+RA : 323115384
+
+1. Definição e Propósito
+
+Qual é a principal função do SonarCloud no seu processo de desenvolvimento?
+O SonarCloud tem como principal função realizar a análise automática da qualidade do código no repositório GitHub, identificando bugs, vulnerabilidades, falhas de segurança e más práticas, garantindo que o código esteja dentro de padrões de qualidade antes da integração.
+
+Qual é a principal função do SonarLint?
+O SonarLint é uma ferramenta de análise em tempo real dentro da IDE que alerta o desenvolvedor sobre possíveis problemas enquanto o código está sendo escrito.
+
+2. Momento do Feedback (Timing)
+
+Feedback do SonarLint: Ocorre imediatamente durante a digitação do código.
+Feedback do SonarCloud: Ocorre após o commit e o push para o repositório.
+
+3. Escopo da Análise
+
+SonarLint: Analisa apenas os arquivos abertos e em edição na IDE.
+SonarCloud: Analisa todo o repositório do projeto.
+
+4. Quality Gate
+
+O Quality Gate é um conjunto de critérios mínimos de qualidade que o projeto precisa atingir para ser aprovado. Ele garante que código com falhas graves não seja integrado ao projeto.
+
+5. Sinergia das Ferramentas
+
+O uso conjunto do SonarLint e do SonarCloud garante a prevenção de erros durante o desenvolvimento e a validação completa do projeto no repositório. Utilizar apenas o SonarLint não garante a análise global do sistema.
+
+6. Modo Conectado (Connected Mode)
+
+O Modo Conectado permite que a IDE utilize as mesmas regras do SonarCloud, garantindo consistência entre os desenvolvedores e o servidor de análise.
+
+7. Exploração de Problemas
+
+Exemplo de Code Smell: Variável declarada e não utilizada.
+Esse problema é identificado porque reduz a legibilidade do código e pode indicar erro de lógica.
+Correção: Remover a variável ou utilizá-la corretamente.
